@@ -1,41 +1,47 @@
-import { hero, numeros } from '../content.js'
+import { hero, numeros, frota } from '../content.js'
+import TruckScene from './TruckScene.jsx'
+
+const heroTruck = frota.veiculos.find((v) => v.nome === 'Carreta trucada')
 
 export default function Hero() {
   return (
-    <section className="hero" id="topo">
-      <div className="hero__bg" aria-hidden="true">
-        <img src="/img/hero.jpg" alt="" />
+    <section className="hero" id="home">
+      <div className="hero__scene">
+        <TruckScene config={heroTruck} variant="hero" />
       </div>
 
-      <div className="container hero__content">
-        <p className="eyebrow">{hero.eyebrow}</p>
-        <h1 className="hero__title">
-          {hero.titulo[0]}
-          <br />
-          <span>{hero.titulo[1]}</span>
+      <div className="hero__intro">
+        <p className="eyebrow">{hero.tag}</p>
+        <h1>
+          {hero.titulo.slice(0, -1).map((t) => (
+            <span key={t}>{t} </span>
+          ))}
+          <span className="accent">{hero.titulo.at(-1)}</span>
         </h1>
         <p className="hero__text">{hero.texto}</p>
-        <div className="hero__actions">
-          <a href="#contato" className="btn btn--primary">
-            Solicitar calibração
+        <div className="actions">
+          <a href="#frota" className="btn btn--primary">
+            {hero.primario}
             <Arrow />
           </a>
-          <a href="#servicos" className="btn btn--ghost">
-            Ver serviços
+          <a href="#contato" className="link">
+            {hero.contato}
           </a>
         </div>
       </div>
 
-      <div className="hero__stats">
-        <div className="container hero__stats-inner">
-          {numeros.map((n) => (
-            <div className="stat" key={n.label}>
-              <span className="stat__value">{n.valor}</span>
-              <span className="stat__label">{n.label}</span>
-            </div>
-          ))}
-        </div>
-      </div>
+      <p className="hero__hint" aria-hidden="true">
+        ↓ {hero.dica}
+      </p>
+
+      <dl className="stats">
+        {numeros.map((n) => (
+          <div key={n.label}>
+            <dt>{n.label}</dt>
+            <dd>{n.valor}</dd>
+          </div>
+        ))}
+      </dl>
     </section>
   )
 }

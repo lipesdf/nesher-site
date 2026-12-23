@@ -1,141 +1,118 @@
 // Todo o texto do site fica aqui. Edite à vontade sem mexer nos componentes.
 
 export const empresa = {
-  nome: 'Nesher',
+  nome: 'NESHER',
   sub: 'Calibração',
+  // Somente números, com DDI e DDD.
+  whatsapp: '5562983115251',
+  whatsappExibicao: '(62) 98311-5251',
+  // Deixe vazio para ocultar.
   email: 'contato@neshercalibracao.com.br',
-  // Preencha para mostrar botão de WhatsApp (somente números, com DDI e DDD). Ex.: '5511999999999'
-  whatsapp: '',
-  telefone: '',
 }
 
 export const nav = [
-  { href: '#quem-somos', label: 'Quem somos' },
   { href: '#frota', label: 'Frota' },
-  { href: '#servicos', label: 'Serviços' },
-  { href: '#pilares', label: 'Pilares' },
-  { href: '#duvidas', label: 'Dúvidas' },
+  { href: '#servico', label: 'Serviço' },
+  { href: '#qualidade', label: 'Qualidade' },
+  { href: '#historico', label: 'Histórico' },
+  { href: '#contato', label: 'Contato' },
 ]
 
 export const hero = {
-  eyebrow: 'Calibração e aferição de balanças rodoviárias',
-  titulo: ['Tolerância', 'zero ao erro.'],
+  tag: 'Pesagem em movimento  /  HS-WIM',
+  titulo: ['Frota especializada', 'na aferição de', 'balanças', 'HS-WIM'],
   texto:
-    'Aferição e calibração de balanças para veículos pesados, com foco em equipamentos HSWIN e RODOWIN. Frota própria, laudos rastreáveis e atendimento em todo o território nacional.',
+    'Na pesagem em movimento, comparamos o peso de referência de cada veículo com a leitura dos sensores na velocidade da via.',
+  primario: 'Conheça a frota',
+  contato: 'Fale conosco',
+  dica: 'Role para conhecer a frota',
 }
 
 export const numeros = [
-  { valor: '100%', label: 'conformidade técnica' },
-  { valor: '24h', label: 'para emissão de laudos' },
-  { valor: 'BR', label: 'atendimento em todo o país' },
+  { valor: '4', label: 'Veículos' },
+  { valor: '+3', label: 'Anos aferindo HS-WIM' },
+  { valor: '+40.000', label: 'Passagens em alta velocidade' },
+  { valor: '+6', label: 'Estados brasileiros' },
 ]
 
-export const quemSomos = {
-  titulo: 'Estrutura própria para levar precisão até a sua balança.',
-  paragrafos: [
-    'Somos uma empresa especializada em aferição e calibração de balanças para veículos pesados, com foco em equipamentos HSWIN e RODOWIN.',
-    'Contamos com veículos pesados exclusivos para a prestação dos serviços, garantindo estrutura, mobilidade e eficiência para atender nossos clientes onde for necessário.',
-    'Nosso trabalho é realizado com foco em precisão, confiabilidade e segurança, para que os equipamentos estejam devidamente aferidos e calibrados para o seu correto funcionamento.',
-  ],
-  destaques: ['Frota própria de veículos de carga', 'Técnicos qualificados', 'Atendimento em todo o Brasil'],
-}
-
+// axles: posição de cada eixo em metros (0 = eixo dianteiro, negativo = para trás).
+// beds: [início, fim] de cada carroceria/semirreboque, em metros.
+// rigido: true para caminhão de chassi único (sem semirreboque).
 export const frota = {
-  eyebrow: 'Frota Nesher',
-  titulo: 'Frota especializada para pesagem em movimento HSWIN e RODOWIN.',
-  intro:
-    'A Nesher Calibração conta com uma frota própria de veículos pesados, destinada exclusivamente à aferição e calibração de balanças de pesagem em movimento. São caminhões equipados e preparados para atender às necessidades de nossos clientes, em diferentes configurações.',
+  titulo: 'Quatro configurações',
   veiculos: [
     {
+      nome: 'Truck',
       eixos: 3,
-      codigo: 'C3',
-      texto:
-        'Veículo para operações que demandam uma configuração mais compacta, possibilitando ensaios em diferentes condições de pesagem e circulação.',
+      config: '6×2 rígido',
+      uso: 'Referência para veículos rígidos com tandem traseiro.',
+      axles: [0, -4.7, -6],
+      beds: [[-1.6, -7.6]],
+      rigido: true,
     },
     {
+      nome: 'Carreta simples',
       eixos: 5,
-      codigo: 'CTS4',
-      texto:
-        'Configuração intermediária, indicada para avaliações que exigem maior capacidade de carga e uma distribuição de peso representativa das condições reais de operação.',
+      config: '4×2 + 3',
+      uso: 'Comparação entre eixo de tração simples e conjunto triplo.',
+      axles: [0, -3.7, -10, -11.3, -12.6],
+      beds: [[-2.1, -14]],
     },
     {
+      nome: 'Carreta trucada',
       eixos: 6,
-      codigo: 'CTS10',
-      texto:
-        'Veículo de maior capacidade, destinado a ensaios que necessitam de uma configuração mais robusta e maior distribuição de carga entre os eixos.',
+      config: '6×2 + 3',
+      uso: 'Verificação da leitura de grupos duplos e triplos na mesma passagem.',
+      axles: [0, -3.5, -4.8, -11, -12.3, -13.6],
+      beds: [[-2.2, -15]],
     },
     {
+      nome: 'Bitrem',
       eixos: 7,
-      codigo: 'CTSS8',
-      texto:
-        'Configuração de alta capacidade, indicada para simular combinações veiculares de grande porte, ampliando a abrangência dos processos de aferição e calibração.',
+      config: '6×2 + 2 + 2',
+      uso: 'Teste da identificação de grupos de eixos em composição longa.',
+      axles: [0, -3.4, -4.7, -9, -10.3, -16.4, -17.7],
+      beds: [
+        [-2, -10.6],
+        [-11.4, -19],
+      ],
     },
   ],
-  fechamento:
-    'Os veículos são carregados dentro das faixas de peso exigidas pelos procedimentos aplicáveis e pelos requisitos do INMETRO. Mais do que uma frota, é uma estrutura desenvolvida para o segmento de pesagem em movimento: veículos pesados, diferentes configurações de carga e equipe especializada, com agilidade e segurança em cada serviço.',
-  selo: 'Atendimento em todo o Brasil',
 }
 
-export const servicos = [
-  {
-    titulo: 'Aferição de pesagem em movimento',
-    texto: 'Verificação completa de balanças rodoviárias de pesagem em movimento, com veículos de 3 a 7 eixos da nossa própria frota.',
-  },
-  {
-    titulo: 'Calibração HSWIN e RODOWIN',
-    texto: 'Ajuste fino especializado nos sistemas HSWIN e RODOWIN, eliminando desvios e garantindo pesagens exatas.',
-  },
-  {
-    titulo: 'Balanças industriais e comerciais',
-    texto: 'Calibração de balanças das classes I, II, III e IIII, das analíticas de laboratório às de grande porte.',
-  },
-  {
-    titulo: 'Laudo técnico rastreável',
-    texto: 'Certificados claros, rastreáveis aos padrões do Inmetro e prontos para fiscalização e auditorias ISO 9001.',
-  },
-]
+export const servico = {
+  titulo: 'Como aferimos',
+  passos: [
+    'Pesagem estática de referência',
+    'Passagens de teste',
+    'Análise do erro por eixo e peso total',
+    'Ajuste e validação',
+    'Relatório de resultados',
+  ],
+}
 
-export const pilares = {
-  titulo: 'Nossos pilares metrológicos',
-  texto:
-    'Processos estruturados sob rígidos padrões para assegurar a máxima confiabilidade das suas medições.',
+export const qualidade = {
+  titulo: 'Controle da referência',
   itens: [
-    {
-      titulo: 'Tolerância zero ao erro',
-      texto: 'Ajustes finos executados por técnicos qualificados para eliminar desvios e garantir pesagens exatas.',
-    },
-    {
-      titulo: 'Laudo descomplicado',
-      texto: 'Certificados claros, rastreáveis e em total conformidade com as exigências da fiscalização vigente.',
-    },
-    {
-      titulo: 'Rastreabilidade metrológica',
-      texto: 'Garantia de origem com padrões calibrados pelos órgãos de metrologia oficiais do país.',
-    },
+    'Carga padrão com peso conferido',
+    'Frota nova',
+    'Manutenção preventiva em dia',
+    'Pneus calibrados',
+    'Freios e suspensão inspecionados',
+    'Motoristas treinados para os testes HS-WIM',
   ],
 }
 
-export const citacao = {
-  texto:
-    'A calibração rigorosa evita desvios que comprometem toda a cadeia produtiva e a segurança das operações.',
-  autor: 'Diretoria de Metrologia Nesher',
+export const historico = {
+  titulo: 'Nossa trajetória',
+  itens: [
+    { valor: '+3 anos', texto: 'de experiência em aferição HS-WIM' },
+    { valor: '+40.000', texto: 'passagens em alta velocidade' },
+    { valor: '+6 estados', texto: 'com operações realizadas no Brasil' },
+  ],
 }
 
-export const faq = [
-  {
-    p: 'Como funciona o laudo de rastreabilidade?',
-    r: 'Nossos laudos técnicos contam com rastreabilidade metrológica direta aos padrões primários do Inmetro, garantindo aceitação em auditorias de qualidade ISO 9001.',
-  },
-  {
-    p: 'Qual é a periodicidade recomendada?',
-    r: 'Depende do volume de uso e da criticidade do processo. Recomendamos calibrações semestrais ou anuais para manter a tolerância zero ao erro operacional.',
-  },
-  {
-    p: 'Atendem quais classes de balanças?',
-    r: 'Realizamos calibrações em balanças das classes I, II, III e IIII, cobrindo desde balanças analíticas de laboratório até balanças rodoviárias de grande porte.',
-  },
-  {
-    p: 'Vocês atendem na minha região?',
-    r: 'Sim. Com frota própria, atendemos em todo o território nacional. Envie sua localização no formulário e retornamos com as datas disponíveis.',
-  },
-]
+export const contato = {
+  titulo: 'Planeje sua aferição',
+  texto: 'Informe a rodovia, o trecho e a janela de testes para consultar a disponibilidade da frota.',
+}

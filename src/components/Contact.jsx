@@ -1,8 +1,9 @@
 import { useState } from 'react'
-import { empresa } from '../content.js'
+import { contato, empresa } from '../content.js'
 import { Arrow } from './Hero.jsx'
 
 const encode = (data) => new URLSearchParams(data).toString()
+const wa = `https://wa.me/${empresa.whatsapp}`
 
 export default function Contact() {
   const [status, setStatus] = useState('idle') // idle | sending | ok | error
@@ -16,7 +17,7 @@ export default function Contact() {
       const res = await fetch('/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: encode({ 'form-name': 'orcamento', ...data }),
+        body: encode({ 'form-name': 'afericao', ...data }),
       })
       if (!res.ok) throw new Error(res.statusText)
       form.reset()
@@ -27,73 +28,66 @@ export default function Contact() {
   }
 
   return (
-    <section className="section section--dark contact" id="contato">
+    <section className="section contact" id="contato">
       <div className="container contact__grid">
-        <div className="contact__info">
-          <p className="eyebrow">Agendamento imediato</p>
-          <h2 className="h2">
-            Sua calibração sob <em>rigor metrológico</em>.
-          </h2>
-          <p className="lead lead--muted">
-            Evite paradas imprevistas e multas fiscais. Envie os dados das suas balanças e nossa equipe técnica retorna
-            com a proposta comercial e as datas disponíveis.
-          </p>
+        <div className="contact__info" data-reveal>
+          <p className="eyebrow">Contato</p>
+          <h2>{contato.titulo}</h2>
+          <p className="lead">{contato.texto}</p>
+
+          <div className="actions">
+            <a href={wa} target="_blank" rel="noreferrer" className="btn btn--primary">
+              WhatsApp
+              <Arrow />
+            </a>
+            {empresa.email && (
+              <a href={`mailto:${empresa.email}`} className="link">
+                E-mail
+              </a>
+            )}
+          </div>
 
           <ul className="contact__channels">
             <li>
-              <span className="mono">E-mail</span>
-              <a href={`mailto:${empresa.email}`}>{empresa.email}</a>
+              <span className="mono">WhatsApp</span>
+              <a href={wa} target="_blank" rel="noreferrer">
+                {empresa.whatsappExibicao}
+              </a>
             </li>
-            {empresa.telefone && (
+            {empresa.email && (
               <li>
-                <span className="mono">Telefone</span>
-                <a href={`tel:${empresa.telefone.replace(/\D/g, '')}`}>{empresa.telefone}</a>
+                <span className="mono">E-mail</span>
+                <a href={`mailto:${empresa.email}`}>{empresa.email}</a>
               </li>
             )}
-            {empresa.whatsapp && (
-              <li>
-                <span className="mono">WhatsApp</span>
-                <a href={`https://wa.me/${empresa.whatsapp}`} target="_blank" rel="noreferrer">
-                  Conversar agora
-                </a>
-              </li>
-            )}
-            <li>
-              <span className="mono">Cobertura</span>
-              <span>Todo o território nacional</span>
-            </li>
           </ul>
         </div>
 
-        <div className="contact__card">
+        <div className="contact__card" data-reveal>
           {status === 'ok' ? (
             <div className="contact__success" role="status">
               <span className="contact__success-icon" aria-hidden="true">✓</span>
               <h3>Solicitação enviada</h3>
-              <p>Recebemos os dados das suas balanças. Nossa equipe entra em contato em breve.</p>
-              <button className="btn btn--ghost-dark" onClick={() => setStatus('idle')}>
+              <p>Recebemos os dados da sua aferição. Retornamos com a disponibilidade da frota.</p>
+              <button className="btn btn--ghost" onClick={() => setStatus('idle')}>
                 Enviar outra solicitação
               </button>
             </div>
           ) : (
-            <form name="orcamento" method="POST" data-netlify="true" netlify-honeypot="bot-field" onSubmit={handleSubmit}>
-              <input type="hidden" name="form-name" value="orcamento" />
+            <form name="afericao" method="POST" data-netlify="true" netlify-honeypot="bot-field" onSubmit={handleSubmit}>
+              <input type="hidden" name="form-name" value="afericao" />
               <p hidden>
                 <label>
                   Não preencha: <input name="bot-field" />
                 </label>
               </p>
 
-              <h3 className="contact__card-title">Orçamento rápido</h3>
+              <h3 className="contact__card-title">Consultar disponibilidade</h3>
 
-              <label className="field">
-                <span>Nome completo</span>
-                <input name="nome" required autoComplete="name" />
-              </label>
               <div className="field-row">
                 <label className="field">
-                  <span>E-mail corporativo</span>
-                  <input name="email" type="email" required autoComplete="email" />
+                  <span>Nome</span>
+                  <input name="nome" required autoComplete="name" />
                 </label>
                 <label className="field">
                   <span>Telefone / WhatsApp</span>
@@ -101,24 +95,30 @@ export default function Contact() {
                 </label>
               </div>
               <label className="field">
-                <span>Detalhes das balanças</span>
-                <textarea
-                  name="detalhes"
-                  rows="4"
-                  required
-                  placeholder="Modelo (HSWIN, RODOWIN…), capacidade, quantidade e cidade"
-                />
+                <span>Rodovia e trecho</span>
+                <input name="rodovia" required placeholder="Ex.: BR-060, km 120" />
+              </label>
+              <label className="field">
+                <span>Janela de testes</span>
+                <input name="janela" placeholder="Datas ou período desejado" />
+              </label>
+              <label className="field">
+                <span>Mensagem</span>
+                <textarea name="mensagem" rows="3" />
               </label>
 
               <button className="btn btn--primary btn--block" disabled={status === 'sending'}>
-                {status === 'sending' ? 'Enviando…' : 'Solicitar orçamento técnico'}
+                {status === 'sending' ? 'Enviando…' : 'Enviar solicitação'}
                 {status !== 'sending' && <Arrow />}
               </button>
 
               {status === 'error' && (
                 <p className="form-error" role="alert">
-                  Não foi possível enviar agora. Tente novamente ou escreva para{' '}
-                  <a href={`mailto:${empresa.email}`}>{empresa.email}</a>.
+                  Não foi possível enviar agora. Fale com a gente pelo{' '}
+                  <a href={wa} target="_blank" rel="noreferrer">
+                    WhatsApp
+                  </a>
+                  .
                 </p>
               )}
             </form>
