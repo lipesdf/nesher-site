@@ -4,8 +4,8 @@ export const empresa = {
   nome: 'NESHER',
   sub: 'Calibração',
   // Somente números, com DDI e DDD.
-  whatsapp: '5562983115251',
-  whatsappExibicao: '(62) 98311-5251',
+  whatsapp: '5534999280015',
+  whatsappExibicao: '(34) 99928-0015',
   // Deixe vazio para ocultar.
   email: 'contato@neshercalibracao.com.br',
 }
