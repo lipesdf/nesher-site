@@ -306,11 +306,12 @@ export function createScene(canvas, opts) {
     c.stroke()
 
     // placa HS-WIM sobre a faixa do caminhão
-    const len = Math.hypot(g.xn - g.xf, g.yn - g.yf)
-    const ux = (g.xn - g.xf) / len, uy = (g.yn - g.yf) / len
-    const t0 = 0.3, t1 = 0.78
+    // eixo da placa vai do poste próximo ao distante, para o texto ler da esquerda para a direita
+    const len = Math.hypot(g.xf - g.xn, g.yf - g.yn)
+    const ux = (g.xf - g.xn) / len, uy = (g.yf - g.yn) / len
+    const t0 = 0.22, t1 = 0.7
     c.save()
-    c.translate(g.xf + ux * len * t0, g.yf + uy * len * t0)
+    c.translate(g.xn + ux * len * t0, g.yn + uy * len * t0)
     c.transform(ux, uy, 0, 1, 0, 0)
     const pw = len * (t1 - t0), ph = 1.25 * k
     c.fillStyle = '#123049'

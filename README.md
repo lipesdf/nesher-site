@@ -1,6 +1,6 @@
 # Nesher Calibração
 
-Site institucional da Nesher Calibração: aferição e calibração de balanças de pesagem em movimento HSWIN e RODOWIN.
+Site institucional da Nesher Calibração: frota de referência para aferição de balanças rodoviárias HS-WIM (pesagem em movimento).
 
 Feito com React + Vite, publicado no Netlify.
 
@@ -17,7 +17,7 @@ Abre em http://localhost:5555.
 
 ## Editar textos
 
-Todo o conteúdo do site (textos, serviços, frota, dúvidas, e-mail, WhatsApp) fica em [`src/content.js`](src/content.js). Dá para alterar sem mexer nos componentes.
+Todo o conteúdo do site (textos, frota, etapas, números, e-mail, WhatsApp) fica em [`src/content.js`](src/content.js). Dá para alterar sem mexer nos componentes.
 
 Para exibir WhatsApp e telefone, preencha `whatsapp` (somente números, ex.: `5511999999999`) e `telefone` no objeto `empresa`.
 

@@ -383,7 +383,7 @@ h2 {
 .hero {
   --band: clamp(120px, 17vh, 180px);
   position: relative;
-  min-height: max(680px, 100svh);
+  min-height: clamp(680px, 100svh, 1080px);
   padding: var(--head) var(--edge) var(--band);
   display: flex;
   align-items: center;
