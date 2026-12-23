@@ -1,4 +1,4 @@
-import { hero, numeros, frota } from '../content.js'
+import { empresa, hero, numeros, frota } from '../content.js'
 import TruckScene from './TruckScene.jsx'
 
 const heroTruck = frota.veiculos.find((v) => v.nome === 'Carreta trucada')
@@ -24,7 +24,7 @@ export default function Hero() {
             {hero.primario}
             <Arrow />
           </a>
-          <a href="#contato" className="link">
+          <a href={`https://wa.me/${empresa.whatsapp}`} target="_blank" rel="noreferrer" className="link">
             {hero.contato}
           </a>
         </div>

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { nav } from '../content.js'
+import { empresa, nav } from '../content.js'
 import Logo from './Logo.jsx'
 
 export default function Header() {
@@ -51,7 +51,7 @@ export default function Header() {
         <span className={`nav__rail ${atual < 0 ? 'nav__rail--off' : ''}`} aria-hidden="true" />
       </nav>
 
-      <a href="#contato" className="header__cta" onClick={close}>
+      <a href={`https://wa.me/${empresa.whatsapp}`} target="_blank" rel="noreferrer" className="header__cta" onClick={close}>
         Fale conosco
       </a>
 
