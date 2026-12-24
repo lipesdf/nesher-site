@@ -108,7 +108,7 @@ export const historico = {
   itens: [
     { valor: '+3 anos', texto: 'de experiência em aferição HS-WIM' },
     { valor: '+40.000', texto: 'passagens em alta velocidade' },
-    { valor: '+6 estados', texto: 'com operações realizadas no Brasil' },
+    { valor: '+7 estados', texto: 'com operações realizadas no Brasil' },
   ],
 }
 
